@@ -1,0 +1,33 @@
+(() => {
+    const book = document.querySelector('#book');
+    const pages = Array.from(book.children);
+    const count = pages.length;
+    const start = Number(location.hash.match(/^#page\/(\d+)$/)?.[1]) || 1;
+    const flip = new St.PageFlip(book, {
+        width: 520, height: 480, size: 'stretch', minWidth: 285, minHeight: 260,
+        maxWidth: 550, maxHeight: 510, usePortrait: true, showCover: true,
+        startPage: Math.min(count, Math.max(1, start)) - 1,
+        maxShadowOpacity: 0.24, mobileScrollSupport: false
+    });
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const position = document.querySelector('#position');
+    function update() {
+        const page = flip.getCurrentPageIndex() + 1;
+        const spread = flip.getOrientation() === 'landscape' && page > 1 && page < count;
+        position.textContent = (spread ? 'Páginas ' + page + '–' + (page + 1) : 'Página ' + page) + ' de ' + count;
+        prev.disabled = page <= 1;
+        next.disabled = (spread ? page + 1 : page) >= count;
+        history.replaceState(null, '', '#page/' + page);
+    }
+    flip.on('init', update);
+    flip.on('flip', update);
+    flip.on('changeOrientation', () => requestAnimationFrame(update));
+    flip.loadFromHTML(pages);
+    prev.onclick = () => flip.flipPrev();
+    next.onclick = () => flip.flipNext();
+    document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') prev.click();
+        if (event.key === 'ArrowRight') next.click();
+    });
+})();

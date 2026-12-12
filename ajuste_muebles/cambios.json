@@ -1,0 +1,104 @@
+{
+  "resources/views/editar.blade.php": [
+    [
+      "<input type=\"hidden\" name=\"numero\">",
+      "<input type=\"hidden\" name=\"numero\">\n<label>Tamaño de los muebles<select name=\"estilo[encaje]\">\n<option value=\"normal\">Tamaño actual</option>\n<option value=\"amplio\">Un poco más grande</option>\n<option value=\"maximo\">Aprovechar el espacio</option>\n</select></label>"
+    ],
+    [
+      "estudio-coleccion.mjs') }}?v=escena2",
+      "estudio-coleccion.mjs') }}?v=mueble1"
+    ]
+  ],
+  "app/Http/Controllers/CatalogoController.php": [
+    [
+      "array:color,tinta,banda,fuente,margen,letra'",
+      "array:color,tinta,banda,fuente,margen,letra,encaje'"
+    ],
+    [
+      "'estilo.color'=>",
+      "'estilo.encaje'=>'sometimes|in:normal,amplio,maximo',\n            'estilo.color'=>"
+    ]
+  ],
+  "public/assets/estudio-coleccion.mjs": [
+    [
+      "f.numero.value=hoja;",
+      "f['estilo[encaje]'].value=estilos.encaje || 'normal';\n        f.numero.value=hoja;"
+    ],
+    [
+      "const obj={};",
+      "const obj={};\n    if(pdf)obj.encaje=f['estilo[encaje]'].value;"
+    ],
+    [
+      "hoja-alineada.mjs?v=escena2",
+      "hoja-alineada.mjs?v=mueble1"
+    ]
+  ],
+  "public/assets/hoja-alineada.mjs": [
+    [
+      "export async function componer",
+      "// Fit the source into its own photo area; keep all nonblank source pixels.\nfunction ajustarMueble(ctx,img,x,y,w,h,modo){\n    if(!modo || modo==='normal')return ajustar(ctx,img,x,y,w,h);\n    const width=img.naturalWidth,height=img.naturalHeight;\n    const probe=document.createElement('canvas');\n    // Inspect the original raster so fine lettering also contributes to the bounds.\n    probe.width=width;probe.height=height;\n    const sample=probe.getContext('2d',{willReadFrequently:true});\n    sample.drawImage(img,0,0);\n    const pixels=sample.getImageData(0,0,width,height).data;\n    let left=width,right=-1,top=height,bottom=-1;\n    for(let row=0;row<height;row++){\n        for(let col=0;col<width;col++){\n            const i=(row*width+col)*4;\n            if(pixels[i+3]>0 && Math.min(pixels[i],pixels[i+1],pixels[i+2])<249){\n                left=Math.min(left,col);right=Math.max(right,col);\n                top=Math.min(top,row);bottom=Math.max(bottom,row);\n            }\n        }\n    }\n    if(right<left)return ajustar(ctx,img,x,y,w,h);\n    const fraction=modo==='maximo'?1:.60;\n    const pad=Math.ceil(Math.min(width,height)*.012);\n    const sx=Math.floor(Math.max(0,left-pad)*fraction);\n    const sy=Math.floor(Math.max(0,top-pad)*fraction);\n    const sw=width-sx-Math.floor(Math.max(0,width-1-right-pad)*fraction);\n    const sh=height-sy-Math.floor(Math.max(0,height-1-bottom-pad)*fraction);\n    const scale=Math.min(w/sw,h/sh);\n    const alto=sh*scale,dy=y+(h-alto)/2;\n    ctx.drawImage(img,sx,sy,sw,sh,x+(w-sw*scale)/2,dy,sw*scale,alto);\n    return {top:dy,alto};\n}\nexport async function componer"
+    ],
+    [
+      "estilo.margen ?? 3.3",
+      "(estilo.margen ?? 3.3)*(estilo.encaje==='maximo'?.15:estilo.encaje==='amplio'?.55:1)"
+    ],
+    [
+      "foto=ajustar(ctx,await cargarImagen(url),x*w+blanco,y*h+blanco,(ancho+espacio)*w-2*blanco,alto*h-2*blanco);",
+      "foto=ajustarMueble(ctx,await cargarImagen(url),x*w+blanco,y*h+blanco,(ancho+espacio)*w-2*blanco,alto*h-2*blanco,estilo.encaje);"
+    ],
+    [
+      "foto=ajustar(ctx,await cargarImagen(url),margen,margen+superior,w-2*margen-lateral,h-2*margen-superior-inferior);",
+      "foto=ajustarMueble(ctx,await cargarImagen(url),margen,margen+superior,w-2*margen-lateral,h-2*margen-superior-inferior,estilo.encaje);"
+    ]
+  ],
+  "public/assets/revista-estudio-coleccion.mjs": [
+    [
+      "hoja-alineada.mjs?v=escena2",
+      "hoja-alineada.mjs?v=mueble1"
+    ]
+  ],
+  "../public_html/assets/estudio-coleccion.mjs": [
+    [
+      "f.numero.value=hoja;",
+      "f['estilo[encaje]'].value=estilos.encaje || 'normal';\n        f.numero.value=hoja;"
+    ],
+    [
+      "const obj={};",
+      "const obj={};\n    if(pdf)obj.encaje=f['estilo[encaje]'].value;"
+    ],
+    [
+      "hoja-alineada.mjs?v=escena2",
+      "hoja-alineada.mjs?v=mueble1"
+    ]
+  ],
+  "../public_html/assets/hoja-alineada.mjs": [
+    [
+      "export async function componer",
+      "// Fit the source into its own photo area; keep all nonblank source pixels.\nfunction ajustarMueble(ctx,img,x,y,w,h,modo){\n    if(!modo || modo==='normal')return ajustar(ctx,img,x,y,w,h);\n    const width=img.naturalWidth,height=img.naturalHeight;\n    const probe=document.createElement('canvas');\n    // Inspect the original raster so fine lettering also contributes to the bounds.\n    probe.width=width;probe.height=height;\n    const sample=probe.getContext('2d',{willReadFrequently:true});\n    sample.drawImage(img,0,0);\n    const pixels=sample.getImageData(0,0,width,height).data;\n    let left=width,right=-1,top=height,bottom=-1;\n    for(let row=0;row<height;row++){\n        for(let col=0;col<width;col++){\n            const i=(row*width+col)*4;\n            if(pixels[i+3]>0 && Math.min(pixels[i],pixels[i+1],pixels[i+2])<249){\n                left=Math.min(left,col);right=Math.max(right,col);\n                top=Math.min(top,row);bottom=Math.max(bottom,row);\n            }\n        }\n    }\n    if(right<left)return ajustar(ctx,img,x,y,w,h);\n    const fraction=modo==='maximo'?1:.60;\n    const pad=Math.ceil(Math.min(width,height)*.012);\n    const sx=Math.floor(Math.max(0,left-pad)*fraction);\n    const sy=Math.floor(Math.max(0,top-pad)*fraction);\n    const sw=width-sx-Math.floor(Math.max(0,width-1-right-pad)*fraction);\n    const sh=height-sy-Math.floor(Math.max(0,height-1-bottom-pad)*fraction);\n    const scale=Math.min(w/sw,h/sh);\n    const alto=sh*scale,dy=y+(h-alto)/2;\n    ctx.drawImage(img,sx,sy,sw,sh,x+(w-sw*scale)/2,dy,sw*scale,alto);\n    return {top:dy,alto};\n}\nexport async function componer"
+    ],
+    [
+      "estilo.margen ?? 3.3",
+      "(estilo.margen ?? 3.3)*(estilo.encaje==='maximo'?.15:estilo.encaje==='amplio'?.55:1)"
+    ],
+    [
+      "foto=ajustar(ctx,await cargarImagen(url),x*w+blanco,y*h+blanco,(ancho+espacio)*w-2*blanco,alto*h-2*blanco);",
+      "foto=ajustarMueble(ctx,await cargarImagen(url),x*w+blanco,y*h+blanco,(ancho+espacio)*w-2*blanco,alto*h-2*blanco,estilo.encaje);"
+    ],
+    [
+      "foto=ajustar(ctx,await cargarImagen(url),margen,margen+superior,w-2*margen-lateral,h-2*margen-superior-inferior);",
+      "foto=ajustarMueble(ctx,await cargarImagen(url),margen,margen+superior,w-2*margen-lateral,h-2*margen-superior-inferior,estilo.encaje);"
+    ]
+  ],
+  "../public_html/assets/revista-estudio-coleccion.mjs": [
+    [
+      "hoja-alineada.mjs?v=escena2",
+      "hoja-alineada.mjs?v=mueble1"
+    ]
+  ],
+  "resources/views/revista.blade.php": [
+    [
+      "revista-estudio-coleccion.mjs') }}?v=escena2",
+      "revista-estudio-coleccion.mjs') }}?v=mueble1"
+    ]
+  ]
+}

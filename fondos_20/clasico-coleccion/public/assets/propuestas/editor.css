@@ -1,0 +1,52 @@
+.propuestas{margin:14px 0;padding:12px;border:1px solid #cbd3da;border-radius:8px}.propuestas legend{font-weight:800;color:#253e50;padding:0 5px}.propuestas label:last-child{margin-bottom:0}.muestras{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0 12px}.muestras label{position:relative;cursor:pointer;overflow:hidden;margin:0;border:2px solid #cad1d6;border-radius:6px;background:white}.muestras label:has(:checked){border-color:#785400;box-shadow:0 0 0 1px #ffbd18}.muestras input{position:absolute;right:2px;top:2px;accent-color:#815a00;width:auto}.muestras i{display:block;height:29px;background:#f4f2ed}.muestras span{padding:1px 4px 4px;font-size:11px}.sheet[data-motivo],.muestras i{background-size:100% 100%}.sheet[data-motivo=plano],i[data-motivo=plano]{background-image:url(plano.svg)}.sheet[data-motivo=diagonal],i[data-motivo=diagonal]{background-image:url(diagonal.svg)}.sheet[data-motivo=terrazo],i[data-motivo=terrazo]{background-image:url(terrazo.svg)}
+.importe-flotante{position:absolute;top:9%;right:2%;background:#182c3c;color:#fff;border-right:4px solid #ffc526;padding:.35em .55em;border-radius:5px;box-shadow:0 2px 7px #1115;font:bold clamp(10px,2.9cqi,22px)/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}.sheet[data-motivo] figure{container-type:inline-size}
+.studio-actions .outline,#zoom{background:#e1edf4;color:#203d50;border-color:#7597ac}.page-tools #next-sheet,.page-tools #prev-sheet{background:#315367;color:#fff}.inspector .save-row button[type=submit]{background:#ffca35;color:#152938;font-weight:800}.save-row .reset{color:#873a31;background:#f6e8e5}.page-tools{flex-wrap:wrap}.inspector select[name=alcance]{width:100%}
+.sheet[data-motivo="doble-oro"],.muestras i[data-motivo="doble-oro"]{background-image:url(doble-oro.svg)}
+.sheet[data-motivo="esquinas"],.muestras i[data-motivo="esquinas"]{background-image:url(esquinas.svg)}
+.sheet[data-motivo="roble"],.muestras i[data-motivo="roble"]{background-image:url(roble.svg)}
+.sheet[data-motivo="vidrio"],.muestras i[data-motivo="vidrio"]{background-image:url(vidrio.svg)}
+.sheet[data-motivo="escuadra"],.muestras i[data-motivo="escuadra"]{background-image:url(escuadra.svg)}
+.sheet[data-motivo="arcos"],.muestras i[data-motivo="arcos"]{background-image:url(arcos.svg)}
+.sheet:is([data-motivo="doble-oro"],[data-motivo="esquinas"],[data-motivo="roble"],[data-motivo="vidrio"],[data-motivo="escuadra"],[data-motivo="arcos"]){padding:max(4%,var(--margen,4%))}.muestras i{background-size:100% 100%}.zona-lectura.cliente main{padding:clamp(10px,2vw,28px)}
+.sheet[data-motivo="atelier"],.muestras i[data-motivo="atelier"]{background-image:url(atelier.svg)}
+.sheet[data-motivo="galeria-noche"],.muestras i[data-motivo="galeria-noche"]{background-image:url(galeria-noche.svg)}
+.sheet[data-motivo="arcilla"],.muestras i[data-motivo="arcilla"]{background-image:url(arcilla.svg)}
+
+.muestras.editoriales{grid-template-columns:repeat(3,minmax(0,1fr))}.muestras.editoriales i{height:44px}.propuestas h3{font:700 14px var(--sans);letter-spacing:normal;margin:12px 0 6px}
+.sheet[data-motivo=atelier]{padding:4% 5% 4% 10%}.sheet[data-motivo=atelier] .count-3{grid-template-columns:1.5fr 1fr}
+.sheet[data-motivo=galeria-noche]{padding:4% 5%}.sheet[data-motivo=galeria-noche] .sheet-head{order:-1}.sheet[data-motivo=galeria-noche] .sheet-head :is(h2,b){color:#fff7e0}.sheet[data-motivo=galeria-noche] .photos{gap:2%}.sheet[data-motivo=galeria-noche] .sheet-head h2{font-family:Georgia,serif}
+.sheet[data-motivo=arcilla]{padding:5%}.sheet[data-motivo=arcilla] .sheet-head{order:2}.sheet[data-motivo=arcilla] .count-3{grid-template-columns:1fr 1.5fr}.sheet[data-motivo=arcilla] .count-3 figure:first-child{grid-row:auto}.sheet[data-motivo=arcilla] .count-3 figure:nth-child(2){grid-column:2;grid-row:1 / span 2}
+.sheet:is([data-motivo=atelier],[data-motivo=galeria-noche],[data-motivo=arcilla]) figure{background:white;padding:1%;box-shadow:0 3px 9px #10243224}.sheet[data-motivo=galeria-noche] img[alt=Logotipo],.sheet[data-motivo=galeria-noche] .sheet-logo{background:#fff}
+
+.sheet[data-motivo=junquillo],.muestras i[data-motivo=junquillo]{background-image:url(junquillo.svg)}
+.sheet[data-motivo=laton],.muestras i[data-motivo=laton]{background-image:url(laton.svg)}
+.sheet[data-motivo=bisel],.muestras i[data-motivo=bisel]{background-image:url(bisel.svg)}
+.sheet[data-motivo=cobalto],.muestras i[data-motivo=cobalto]{background-image:url(cobalto.svg)}
+.sheet[data-motivo=botanico],.muestras i[data-motivo=botanico]{background-image:url(botanico.svg)}
+.sheet[data-motivo=puntada],.muestras i[data-motivo=puntada]{background-image:url(puntada.svg)}
+.sheet[data-motivo=onix-oro],.muestras i[data-motivo=onix-oro]{background-image:url(onix-oro.svg)}
+.sheet[data-motivo=prisma-jade],.muestras i[data-motivo=prisma-jade]{background-image:url(prisma-jade.svg)}
+.sheet[data-motivo=taracea],.muestras i[data-motivo=taracea]{background-image:url(taracea.svg)}
+.sheet[data-motivo=cobre-seda],.muestras i[data-motivo=cobre-seda]{background-image:url(cobre-seda.svg)}
+.sheet:is([data-motivo=junquillo],[data-motivo=laton],[data-motivo=bisel],[data-motivo=cobalto],[data-motivo=botanico],[data-motivo=puntada],[data-motivo=onix-oro],[data-motivo=prisma-jade],[data-motivo=taracea],[data-motivo=cobre-seda]){padding:max(4%,var(--margen,4%))}
+.sheet[data-motivo="laton-marfil"],.muestras i[data-motivo="laton-marfil"]{background-image:url(laton-marfil.svg);background-size:100% 100%}
+.sheet[data-motivo="niebla-azul"],.muestras i[data-motivo="niebla-azul"]{background-image:url(niebla-azul.svg);background-size:100% 100%}
+.sheet[data-motivo="salvia"],.muestras i[data-motivo="salvia"]{background-image:url(salvia.svg);background-size:100% 100%}
+.sheet[data-motivo="arcilla-luz"],.muestras i[data-motivo="arcilla-luz"]{background-image:url(arcilla-luz.svg);background-size:100% 100%}
+.sheet[data-motivo="cristal"],.muestras i[data-motivo="cristal"]{background-image:url(cristal.svg);background-size:100% 100%}
+.sheet[data-motivo="grafito-ambar"],.muestras i[data-motivo="grafito-ambar"]{background-image:url(grafito-ambar.svg);background-size:100% 100%}
+.sheet[data-motivo="ambar-nogal"],.muestras i[data-motivo="ambar-nogal"]{background-image:url(ambar-nogal.svg);background-size:100% 100%}
+.sheet[data-motivo="azul-tinta"],.muestras i[data-motivo="azul-tinta"]{background-image:url(azul-tinta.svg);background-size:100% 100%}
+.sheet[data-motivo="alabastro"],.muestras i[data-motivo="alabastro"]{background-image:url(alabastro.svg);background-size:100% 100%}
+.sheet[data-motivo="jade-lago"],.muestras i[data-motivo="jade-lago"]{background-image:url(jade-lago.svg);background-size:100% 100%}
+.sheet[data-motivo="duna-cobre"],.muestras i[data-motivo="duna-cobre"]{background-image:url(duna-cobre.svg);background-size:100% 100%}
+.sheet[data-motivo="amatista"],.muestras i[data-motivo="amatista"]{background-image:url(amatista.svg);background-size:100% 100%}
+.sheet[data-motivo="cotas"],.muestras i[data-motivo="cotas"]{background-image:url(cotas.svg);background-size:100% 100%}
+.sheet[data-motivo="sol-laton"],.muestras i[data-motivo="sol-laton"]{background-image:url(sol-laton.svg);background-size:100% 100%}
+.sheet[data-motivo="listones"],.muestras i[data-motivo="listones"]{background-image:url(listones.svg);background-size:100% 100%}
+.sheet[data-motivo="portico"],.muestras i[data-motivo="portico"]{background-image:url(portico.svg);background-size:100% 100%}
+.sheet[data-motivo="trama-indigo"],.muestras i[data-motivo="trama-indigo"]{background-image:url(trama-indigo.svg);background-size:100% 100%}
+.sheet[data-motivo="litografia"],.muestras i[data-motivo="litografia"]{background-image:url(litografia.svg);background-size:100% 100%}
+.sheet[data-motivo="ventanal"],.muestras i[data-motivo="ventanal"]{background-image:url(ventanal.svg);background-size:100% 100%}
+.sheet[data-motivo="bauhaus"],.muestras i[data-motivo="bauhaus"]{background-image:url(bauhaus.svg);background-size:100% 100%}
+.muestras.fondos-interiores{grid-template-columns:repeat(3,minmax(0,1fr))}.muestras.fondos-interiores i{height:44px}.fondos-interiores span{font-size:12px}

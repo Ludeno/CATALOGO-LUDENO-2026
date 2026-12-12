@@ -1,0 +1,4 @@
+<fieldset class="propuestas"><legend>Escenario exterior</legend><div class="exterior-opciones">
+@foreach(['grafito'=>'Grafito geométrico','plano'=>'Plano de taller','nogal'=>'Nogal tallado','laton'=>'Latón y carbón','jade'=>'Jade facetado','arcilla'=>'Arcilla grabada','libre'=>'Mi color'] as $clave=>$nombre)
+<label><input type="radio" name="escenario" value="{{ $clave }}" @checked(($catalogo->escenario ?? 'grafito')===$clave)><i data-exterior="{{ $clave }}"></i><span>{{ $nombre }}</span></label>
+@endforeach</div></fieldset>

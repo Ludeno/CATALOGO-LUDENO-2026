@@ -1,0 +1,9 @@
+LUDEÑO · Actualización del sistema de catálogos
+
+Para tu sitio ya instalado en Hostinger
+1. Sube Catalogos_Ludeno.zip dentro de Catalogos_Hostinger junto al archivo artisan.
+2. En la terminal ejecuta:
+cd ~/domains/catalogo.xn--ludeo-rta.com/Catalogos_Hostinger && unzip -o Catalogos_Ludeno.zip 'actualizacion_ludeno/*' && bash actualizacion_ludeno/instalar.sh
+3. Al ver Actualización instalada, abre la portada del dominio. En /panel puedes editar los catálogos. Si tu navegador conserva el diseño anterior, usa Ctrl + F5.
+
+El instalador actualiza las vistas, rutas, controlador y archivos públicos, ejecuta las migraciones pendientes y muestra la ubicación del respaldo de archivos reemplazados. La carpeta Catalogos_Hostinger del ZIP contiene el proyecto completo. En una instalación existente usa los pasos anteriores.

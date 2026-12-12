@@ -1,0 +1,5 @@
+Actualización para la versión instalada de Catálogos Ludeño.
+Sube Ludeno_Propuestas.zip al lado de artisan. En la terminal:
+cd ~/domains/catalogo.xn--ludeo-rta.com/Catalogos_Hostinger && unzip -o Ludeno_Propuestas.zip 'actualizacion_propuestas/*' && bash actualizacion_propuestas/instalar.sh
+
+En Editar hoja elige un diseño interior y su alcance. Al guardar, solo el diseño se puede propagar a todas las hojas de contenido. Los importes de Propuesta 1 y Propuesta 2 son opcionales e independientes en cada hoja. Las cantidades impresas en el PDF original forman parte de la imagen.

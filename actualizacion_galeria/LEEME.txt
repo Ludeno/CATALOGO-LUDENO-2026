@@ -1,0 +1,21 @@
+ACTUALIZACIÓN PARA LA INSTALACIÓN EXISTENTE EN HOSTINGER
+Sube Galeria_Precios.zip al directorio Catalogos_Hostinger, donde está artisan.
+En la terminal SSH:
+cd ~/domains/catalogo.xn--ludeo-rta.com/Catalogos_Hostinger
+unzip -o Galeria_Precios.zip
+bash actualizacion_galeria/instalar.sh
+
+La migración amplía la base existente. El instalador copia los recursos en la carpeta
+pública y guarda las versiones anteriores de los archivos modificados en storage/app/private.
+Mis catálogos > Eliminar mueve el catálogo a Papelera. Recuperar lo devuelve como borrador.
+Publica de nuevo para activar su enlace habitual.
+En Editar > Diseño de las hojas selecciona una plantilla y una imagen de marca.
+Marca la casilla para usar ese logo en los próximos catálogos.
+En Editar una hoja puedes elegir el número, añadir un título y precio, aplicar fondo y
+sustituir la imagen completa de la página. El título y el precio aparecen en una franja
+dentro de la hoja. Elige Recuperar imagen original para deshacer la sustitución.
+Los textos y fotos incorporados dentro del PDF original forman parte de su composición.
+En el visor PDF, Descargar PDF editado genera una copia con las hojas como imágenes.
+Los catálogos manuales permiten editar directamente los campos y fotografías de cada mueble.
+
+En el visor, abre Editar precio, elige la hoja visible, escribe el importe en Bs y guarda. Quitar precio lo deja vacío. Se puede crear un mueble sin precio. La portada automática de los catálogos manuales no lleva precio.

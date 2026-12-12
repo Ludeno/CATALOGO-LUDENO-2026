@@ -1,0 +1,79 @@
+import {pageImage} from './pdf-util.mjs';
+
+const fondos={original:'#ffffff',arena:'#f2e5cf',bosque:'#d9e9df',claro:'#faf8f0'};
+function cargarImagen(url) {
+    return new Promise((resolve,reject)=>{
+        const img=new Image();
+        img.onload=()=>resolve(img);
+        img.onerror=()=>reject(Error('No se pudo abrir la imagen de la hoja.'));
+        img.src=url;
+    });
+}
+function ajustar(ctx,img,x,y,w,h) {
+    const escala=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+    const ancho=img.naturalWidth*escala, alto=img.naturalHeight*escala;
+    ctx.drawImage(img,x+(w-ancho)/2,y+(h-alto)/2,ancho,alto);
+}
+export async function componer(page,diseno,edicion={},lado=1500, fuentePrevia=null) {
+    const estilo=edicion.estilo || {};
+    const plantilla=edicion.plantilla || diseno.plantilla;
+    const motivo=edicion.motivo || diseno.motivo || 'liso';
+    const decorado=['diagonal','plano','terrazo'].includes(motivo);
+    const propuestas=[edicion.precio_1, edicion.precio_2];
+    const conPropuestas=propuestas.some(valor=>valor!=null && valor!=='');
+    const tienePrecio=edicion.precio!=null && edicion.precio!=='';
+    if (!decorado && !conPropuestas && !edicion.imagen && !edicion.rotulo && !tienePrecio && !diseno.logo && !Object.keys(estilo).length && plantilla==='original') {
+        return pageImage(page,lado);
+    }
+    const box=page.getViewport({scale:1});
+    const scale=lado/Math.max(box.width,box.height);
+    const canvas=document.createElement('canvas');
+    const w=canvas.width=Math.max(1,Math.round(box.width*scale));
+    const h=canvas.height=Math.max(1,Math.round(box.height*scale));
+    const ctx=canvas.getContext('2d');
+    const unidad=Math.min(w,h);
+    const margen=unidad*(estilo.margen ?? 3.3)/100, pie=unidad*(Object.keys(estilo).length ? .12 : .10);
+    const arriba=estilo.banda==="arriba";
+    ctx.fillStyle=estilo.color||fondos[plantilla]||fondos.original;
+    ctx.fillRect(0,0,w,h);
+    if(decorado){
+        const fondo=await cargarImagen(new URL('./propuestas/'+motivo+'.svg',import.meta.url).href);
+        ctx.drawImage(fondo,0,0,w,h);
+    }
+    const lateral=conPropuestas ? w*.23 : 0;
+    const url=edicion.imagen || fuentePrevia || URL.createObjectURL(await pageImage(page,lado));
+    try {
+        ctx.save();
+        if(decorado) ctx.globalCompositeOperation='multiply';
+        ajustar(ctx,await cargarImagen(url),margen,margen+(arriba?pie:0),w-2*margen-lateral,h-2*margen-pie);
+        ctx.restore();
+    } finally {
+        if (!edicion.imagen && !fuentePrevia) URL.revokeObjectURL(url);
+    }
+    propuestas.forEach((valor,indice)=>{
+        if(valor==null || valor==='')return;
+        const ancho=lateral*.94, alto=Math.min(h*.17,ancho*.55);
+        const x=w-ancho-w*.017, y=h*(indice===0?.26:.60)-alto/2;
+        ctx.save();
+        ctx.shadowColor='#18253455';ctx.shadowBlur=unidad*.013;
+        ctx.fillStyle='#1c3040';ctx.fillRect(x,y,ancho,alto);
+        ctx.shadowBlur=0;ctx.fillStyle='#ffca39';ctx.fillRect(x+ancho-w*.006,y,w*.006,alto);
+        ctx.textBaseline='middle';ctx.textAlign='right';
+        ctx.font='bold '+alto*.20+'px Arial';ctx.fillText('PROPUESTA '+(indice+1),x+ancho*.91,y+alto*.29,ancho*.83);
+        ctx.fillStyle='#fff';ctx.font='bold '+alto*.32+'px Arial';
+        ctx.fillText(Number(valor).toLocaleString('es-BO',{minimumFractionDigits:2})+' Bs',x+ancho*.91,y+alto*.67,ancho*.83);
+        ctx.restore();
+    });
+    const y=arriba?margen:h-margen-pie;
+    ctx.fillStyle=estilo.tinta || '#243f34';
+    ctx.fillRect(margen,arriba?y+pie:y,w-2*margen,Math.max(1,unidad*.002));
+    ctx.textBaseline='middle';
+    ctx.font='600 '+unidad*(estilo.letra ?? 3.4)/100+'px '+(estilo.fuente==='sans'?'Arial,sans-serif':'Georgia,serif');
+    const precio=tienePrecio ? Number(edicion.precio).toLocaleString('es-BO',{minimumFractionDigits:2})+' Bs':'';
+    const izq=diseno.logo ? w*.22 : margen;
+    if(diseno.logo) ajustar(ctx,await cargarImagen(diseno.logo),margen,y+pie*.12,w*.14,pie*.82);
+    ctx.fillText(edicion.rotulo || (diseno.logo?'':'Obras & Muebles'),izq,y+pie*.56,Math.max(1,w-izq-margen-(precio?w*.29:0)));
+    ctx.textAlign='right';
+    if(precio)ctx.fillText(precio,w-margen,y+pie*.56,w*.27);
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('No se pudo generar la hoja.')),'image/jpeg',.92));
+}

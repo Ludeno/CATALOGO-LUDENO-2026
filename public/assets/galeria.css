@@ -1,0 +1,22 @@
+:root{--ink:#203e38;--bg:#f6f4ee;--line:#dcdcd1;--accent:#945737}
+.top{background:#fffefa;border-bottom-color:#d6dbd1}.top nav a{font-weight:600}
+.gallery-title{max-width:1100px;margin:0 auto 20px;display:flex;align-items:center;gap:16px}
+.gallery-title:before{content:"";width:5px;height:2.5rem;background:#a36b48;border-radius:3px}
+.gallery-title h1,.gallery-title .pdf-title{margin:0;font:500 clamp(30px,4vw,52px)/1.08 Georgia,serif;letter-spacing:-.025em}
+.galeria,#revista.galeria{margin:auto;padding:0;max-width:1100px;background:#fffefa;border:1px solid #d0d5cc;border-radius:16px;overflow:hidden;box-shadow:0 12px 36px #233d3312}
+.galeria #stage{overflow:hidden;padding:clamp(12px,2.6vw,32px);background:#edf0e9;background:linear-gradient(145deg,color-mix(in srgb,var(--tinte) 14%,#fbfaf5),color-mix(in srgb,var(--tinte) 26%,#e2e6df))}
+.galeria.portada-centrada #book{transform:translateX(-25%)}
+.galeria .leaf{box-shadow:0 3px 10px #152d2522}
+.galeria .bar{padding:12px clamp(12px,2vw,24px);border-top:1px solid #dde0d5;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.galeria .controls{margin:0;gap:10px}.galeria .controls output{font-size:14px;font-weight:600}.galeria button{border-radius:8px}
+.galeria #prev,.galeria #next{padding:6px;min-width:40px;min-height:40px}
+.galeria #full,.galeria #exportar,.galeria .quitar{color:#294a40;background:#ecf0e9;font-size:14px}
+.galeria .descargas{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 clamp(12px,2vw,24px) 14px}.galeria .original{margin:0}
+#precio-editor summary{cursor:pointer;color:#67472e;font-weight:650;padding:7px 3px}
+#precio-editor[open]{width:100%}
+#precio-editor form{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:10px 0}
+#precio-editor label{font-size:14px;margin:0}
+#precio-editor select,.box select{font:inherit;padding:10px;border:1px solid #aaa998;border-radius:5px;background:#fff}
+.galeria .sheet-head b{color:#215746;background:#e4efe7;border-radius:6px;padding:3px 8px}
+.paleta{border:0;margin:0 0 16px;padding:0}.paleta legend{font-weight:600}.paleta button{margin:5px 4px 0 0;background:white;color:var(--ink);padding:6px 9px;border:1px solid var(--line)}
+@media(max-width:600px){.gallery-title{margin:6px 0 14px}.galeria .bar{gap:8px}.galeria #stage{padding:9px}.galeria .controls{gap:6px}.galeria .controls output{font-size:13px}.galeria #full{padding:9px}.galeria .descargas{gap:10px}}

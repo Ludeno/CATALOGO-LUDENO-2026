@@ -1,0 +1,12 @@
+
+.sheet > img.sheet-logo, .sheet > img[alt="Logotipo"] {order:-5!important;align-self:flex-start!important;height:14%!important;max-width:24%;object-fit:contain}
+.sheet figure .importe-flotante {top:50%;bottom:auto;transform:translateY(-50%)}
+
+.exterior-opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}.exterior-opciones label{position:relative;margin:0;background:white;border:2px solid #ccd2d8;border-radius:6px;overflow:hidden;cursor:pointer;padding:0 0 4px}.exterior-opciones label:has(:checked){border-color:#ad7e11}.exterior-opciones input{position:absolute;top:3px;right:3px;width:auto}.exterior-opciones i{display:block;height:44px;background-size:cover}.exterior-opciones span{padding:4px;font-size:12px}.exterior-opciones i[data-exterior=libre]{background:linear-gradient(135deg,#ccc,#fff)}
+
+.galeria #stage[data-exterior="grafito"],.preview-pane #lienzo[data-exterior="grafito"],.exterior-opciones i[data-exterior="grafito"]{background:url("escena-grafito.webp") center/cover no-repeat;background-color:#25313a}
+.galeria #stage[data-exterior="plano"],.preview-pane #lienzo[data-exterior="plano"],.exterior-opciones i[data-exterior="plano"]{background:url("escena-plano.svg") center/cover no-repeat;background-color:#25313a}
+.galeria #stage[data-exterior="nogal"],.preview-pane #lienzo[data-exterior="nogal"],.exterior-opciones i[data-exterior="nogal"]{background:url("escena-nogal.svg") center/cover no-repeat;background-color:#25313a}
+.galeria #stage[data-exterior="laton"],.preview-pane #lienzo[data-exterior="laton"],.exterior-opciones i[data-exterior="laton"]{background:url("escena-laton.svg") center/cover no-repeat;background-color:#25313a}
+.galeria #stage[data-exterior="jade"],.preview-pane #lienzo[data-exterior="jade"],.exterior-opciones i[data-exterior="jade"]{background:url("escena-jade.svg") center/cover no-repeat;background-color:#25313a}
+.galeria #stage[data-exterior="arcilla"],.preview-pane #lienzo[data-exterior="arcilla"],.exterior-opciones i[data-exterior="arcilla"]{background:url("escena-arcilla.svg") center/cover no-repeat;background-color:#25313a}
